@@ -1,59 +1,84 @@
-
-
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Records Portal</title>
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eef2ff;
-  margin: 0;
-  text-align: center;
-}
-header {
-  background: #1e3a8a;
-  color: white;
-  padding: 25px;
-}
-.container {
-  background: white;
-  max-width: 380px;
-  margin: 30px auto;
-  padding: 25px;
-  border-radius: 15px;
-}
-input, button {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  box-sizing: border-box;
-}
-button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 7px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Records Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #0002;
+    }
+    h2 { text-align: center; color: #174ea6; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #bbb; }
+    button {
+      border: 0;
+      background: #1769d2;
+      color: white;
+      font-weight: bold;
+    }
+    #message { text-align: center; margin-top: 12px; }
+  </style>
 </head>
 <body>
-<header>
-<h1>Student Records Portal</h1>
-<p>Welcome Students</p>
-</header>
-<div class="container">
-<h2>Student Login</h2>
-<input placeholder="Register Number">
-<input type="password" placeholder="Password">
-<button onclick="alert('Login will be connected next')">Login</button>
-<hr>
-<h2>New Registration</h2>
-<input placeholder="Register Number">
-<input type="password" placeholder="Create Password">
-<button onclick="alert('Registration will be connected next')">Register</button>
-</div>
+  <div class="container">
+    <h2>Student Records Portal</h2>
+
+    <h3>Student Login</h3>
+    <input id="loginReg" placeholder="Register Number">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <hr>
+
+    <h3>New Registration</h3>
+    <input id="regNumber" placeholder="Register Number">
+    <input id="regPassword" type="password" placeholder="Create Password">
+    <button onclick="register()">Register</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Add your Supabase Project URL and Publishable Key here.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+    const client = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function login() {
+      document.getElementById("message").textContent =
+        "Login setup is not completed yet.";
+    }
+
+    async function register() {
+      document.getElementById("message").textContent =
+        "Secure registration setup is not completed yet.";
+    }
+  </script>
 </body>
 </html>
+
+
