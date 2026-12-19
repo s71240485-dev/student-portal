@@ -60,8 +60,7 @@
 
   <script>
     // Add your Supabase Project URL and Publishable Key here.
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+    
 
     const client = supabase.createClient(
       SUPABASE_URL,
@@ -71,7 +70,8 @@
     async function login() {
       document.getElementById("message").textContent =
         "Login setup is not completed yet.";
-    }
+    }const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
     async function register() {
       document.getElementById("message").textContent =
